@@ -41,6 +41,12 @@ describe('OpenAPI 3.1 Contract Quality Assurance', () => {
     }
   });
 
+  it('declares only the production server', () => {
+    const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+    const urls = spec.servers.map((server: { url: string }) => server.url);
+    expect(urls).toEqual(['https://api.fatturafacile.eu']);
+  });
+
   it('declares standard security schemes', () => {
     const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
     const schemes = spec.components?.securitySchemes;
