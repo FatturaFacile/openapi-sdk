@@ -1,12 +1,14 @@
-# fatturafacile-sdk-go
+# FatturaFacile Go SDK
 
 Official Go client library for the Fattura Facile ERP platform.
 
 ## Installation
 
 ```bash
-go get github.com/fatturafacile/fatturafacile-sdk-go
+go get github.com/FatturaFacile/openapi-sdk/sdk/go
 ```
+
+Releases are tagged `sdk/go/vX.Y.Z`. Before the first tagged release, `go get` resolves a pseudo-version of the default branch.
 
 ## Quick Start
 
@@ -16,7 +18,7 @@ package main
 import (
     "context"
     "fmt"
-    "github.com/fatturafacile/fatturafacile-sdk-go"
+    fatturafacile "github.com/FatturaFacile/openapi-sdk/sdk/go"
 )
 
 func main() {

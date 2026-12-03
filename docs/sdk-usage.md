@@ -38,6 +38,13 @@ Installation:
 composer require fatturafacile/sdk-php
 ```
 
+The package is not registered on Packagist yet. Until then, add the repository to your `composer.json`:
+
+```bash
+composer config repositories.fatturafacile vcs https://github.com/FatturaFacile/openapi-sdk
+composer require fatturafacile/sdk-php:dev-dev
+```
+
 Usage:
 
 ```php
@@ -79,12 +86,12 @@ print(invoices)
 
 ---
 
-## 4. Go (`github.com/fatturafacile/fatturafacile-sdk-go`)
+## 4. Go (`github.com/FatturaFacile/openapi-sdk/sdk/go`)
 
 Installation:
 
 ```bash
-go get github.com/fatturafacile/fatturafacile-sdk-go
+go get github.com/FatturaFacile/openapi-sdk/sdk/go
 ```
 
 Usage:
@@ -95,7 +102,7 @@ package main
 import (
     "context"
     "fmt"
-    "github.com/fatturafacile/fatturafacile-sdk-go"
+    fatturafacile "github.com/FatturaFacile/openapi-sdk/sdk/go"
 )
 
 func main() {
@@ -140,6 +147,8 @@ var invoices = await client.SendAsync<object>(HttpMethod.Get, "/v1/invoices");
 ---
 
 ## 6. Java (`com.fatturafacile:sdk-java`)
+
+The Java SDK is not published to Maven Central or any other registry: build it from `sdk/java` with `mvn install`.
 
 Maven Dependency:
 

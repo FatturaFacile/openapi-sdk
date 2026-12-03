@@ -67,6 +67,25 @@ jobs:
       - name: Run Vitest Contract & Validation Tests
         run: pnpm test
 
+  sdk-publishing:
+    name: Check Go and PHP SDKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Vet and Build the Go Module
+        run: cd sdk/go && go vet ./... && go build ./...
+
+      - name: Validate Composer Metadata
+        run: |
+          composer validate --strict
+          composer validate --strict --working-dir=sdk/php
+
+      - name: Lint PHP Sources
+        run: find sdk/php/src -name '*.php' -print0 | xargs -0 -n1 php -l
+
   docker-build:
     name: Build Docker Image
     runs-on: ubuntu-latest

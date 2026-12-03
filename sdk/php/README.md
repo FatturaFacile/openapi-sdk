@@ -8,6 +8,13 @@ Official PHP 8.2+ client SDK for the Fattura Facile ERP platform.
 composer require fatturafacile/sdk-php
 ```
 
+The package is not registered on Packagist yet. Until then, add the repository to your `composer.json`:
+
+```bash
+composer config repositories.fatturafacile vcs https://github.com/FatturaFacile/openapi-sdk
+composer require fatturafacile/sdk-php:dev-dev
+```
+
 ## Quick Start
 
 ```php
