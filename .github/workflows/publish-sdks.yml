@@ -10,8 +10,41 @@ permissions:
 
 # Publishing runs only when the repository variable PUBLISH_ENABLED is 'true'
 # (set it once NPM_TOKEN, PYPI_API_TOKEN and NUGET_API_KEY secrets exist); otherwise the jobs are skipped.
+# The Go module needs no registry credentials: it is tagged on every release tag.
+# The PHP SDK needs no job: Packagist reads the repository tags through the root composer.json.
+# The Java SDK is not published.
 
 jobs:
+  tag-go:
+    name: Tag Go SDK module
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify the Go module
+        run: cd sdk/go && go vet ./... && go build ./...
+      - name: Create the module tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Major version 2 and above would need a /vN suffix in the module path
+          if ! [[ "$version" =~ ^[01]\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Unsupported release tag for the Go module: $GITHUB_REF_NAME"
+            exit 1
+          fi
+          tag="sdk/go/v$version"
+          commit="$(git rev-parse HEAD)"
+          existing="$(git ls-remote origin "refs/tags/$tag" | cut -f1)"
+          if [ "$existing" = "$commit" ]; then
+            echo "$tag already exists on this commit"
+          elif [ -n "$existing" ]; then
+            echo "::error::$tag already exists on another commit; published module versions cannot be moved"
+            exit 1
+          else
+            git tag "$tag" "$commit"
+            git push origin "refs/tags/$tag"
+          fi
+
   publish-npm:
     if: ${{ vars.PUBLISH_ENABLED == 'true' }}
     name: Publish TypeScript SDK to npm

@@ -89,7 +89,7 @@ pnpm run format:check   # Prettier
 - `CI` (`ci.yml`) runs on pull requests and on pushes to `main` and `dev`: Redocly lint, bundle, breaking-change check, generators, ESLint and Prettier, build and tests.
 - `Deploy dev` (`deploy-dev.yml`) runs the CI on every push to `dev`.
 - `Release Assets` (`deploy.yml`) runs the CI when a GitHub release is published and attaches the bundled specification and the generated documentation, with checksums.
-- `Publish Multi-Language SDKs` (`publish-sdks.yml`) runs on `v*` tags and publishes the TypeScript SDK to npm, the Python SDK to PyPI and the .NET SDK to NuGet. The PHP, Java and Go SDKs are not published by the workflow yet.
+- `Publish Multi-Language SDKs` (`publish-sdks.yml`) runs on `v*` tags and publishes the TypeScript SDK to npm, the Python SDK to PyPI and the .NET SDK to NuGet. It also tags the Go module as `sdk/go/vX.Y.Z` (this job needs no registry credentials), so `go get github.com/FatturaFacile/openapi-sdk/sdk/go@vX.Y.Z` works. The PHP SDK is described by the root `composer.json` (same metadata as `sdk/php/composer.json`, with the `sdk/php/src/` path): Packagist reads the repository tags once the package is registered. The Java SDK is not published.
 
 ## Project structure
 

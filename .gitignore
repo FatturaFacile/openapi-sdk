@@ -22,6 +22,8 @@ pnpm-debug.log*
 /sdk/**/obj/
 /sdk/**/target/
 /sdk/**/vendor/
+/vendor/
+/composer.lock
 /sdk/**/__pycache__/
 /sdk/**/.venv/
 /sdk/**/node_modules/
