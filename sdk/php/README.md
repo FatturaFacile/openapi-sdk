@@ -33,5 +33,5 @@ print_r($customers);
 
 ## Framework Integration
 
-- Compatible with Laravel, Symfony, and WordPress.
+- Compatible with any PHP application, including WordPress.
 - PSR-18 HTTP Client and PSR-7 Request/Response compatible.
