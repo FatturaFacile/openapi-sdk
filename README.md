@@ -110,7 +110,7 @@ docs/           # guides
 
 | Repository                                                        | Relation                                           |
 | :---------------------------------------------------------------- | :------------------------------------------------- |
-| [`web-api`](https://github.com/FatturaFacile/web-api)             | The PHP API described by the specification         |
+| [`web-api`](https://github.com/FatturaFacile/web-api)             | The .NET API described by the specification        |
 | [`mcp-server`](https://github.com/FatturaFacile/mcp-server)       | MCP server for the same API                        |
 | [`integrations`](https://github.com/FatturaFacile/integrations)   | Connectors that use a TypeScript client of the API |
 | [`FatturaFacile`](https://github.com/FatturaFacile/FatturaFacile) | Organization overview and repository map           |
