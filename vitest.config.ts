@@ -9,7 +9,13 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
-      exclude: ['node_modules/**', 'dist/**', 'sdk/**', 'coverage/**', '**/*.d.ts']
+      exclude: ['node_modules/**', 'dist/**', 'sdk/**', 'coverage/**', '**/*.d.ts'],
+      thresholds: {
+        lines: 90,
+        functions: 90,
+        branches: 90,
+        statements: 90,
+      }
     }
   },
   resolve: {
